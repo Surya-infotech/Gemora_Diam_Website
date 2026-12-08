@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 export const SITE_URL = "https://gemoradiam.com";
-export const SITE_NAME = "Gemora Diam";
+const SITE_NAME = "Gemora Diam";
 export const DEFAULT_TITLE = "GEMORA DIAM | Luxury & Fine Jewelry";
 export const DEFAULT_DESCRIPTION =
   "Heirloom fine jewelry and rare certified diamonds crafted in our design studio with conflict-free Kimberley gems and 100% recycled gold.";

@@ -21,7 +21,7 @@ import { formatPhoneNumber } from "../lib/formatters";
 import { CartLines } from "./CartLines";
 import MegaMenu from "./MegaMenu";
 
-export function Logo() {
+function Logo() {
   const { generalSettings } = useStore();
   const brandName = generalSettings?.softwarename || "Gemora Diam";
   return (

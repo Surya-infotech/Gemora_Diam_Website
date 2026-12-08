@@ -50,11 +50,6 @@ export default function ChatWidget() {
   const typingTimeoutRef = useRef(null);
   const prevUserRef = useRef(user);
 
-  // Clear errors when authTab changes
-  useEffect(() => {
-    setAuthError("");
-  }, [authTab]);
-
   // Handle user authentication state changes (logout, login, switch account)
   useEffect(() => {
     const prevUser = prevUserRef.current;
@@ -149,6 +144,8 @@ export default function ChatWidget() {
     }
   }, [messages, isOpen]);
 
+  const activeConversationId = conversation?.conversationId;
+
   // Connect Socket.IO
   useEffect(() => {
     const socket = io(backendUrl, {
@@ -159,13 +156,13 @@ export default function ChatWidget() {
 
     socket.on("connect", () => {
       // Re-join conversation room if we already have one
-      if (conversation?.conversationId) {
-        socket.emit("join_conversation", { conversationId: conversation.conversationId });
+      if (activeConversationId) {
+        socket.emit("join_conversation", { conversationId: activeConversationId });
       }
     });
 
     socket.on("new_message", ({ message, conversationId }) => {
-      if (conversation?.conversationId === conversationId || !conversation) {
+      if (activeConversationId === conversationId || !activeConversationId) {
         setMessages((prev) => {
           if (prev.some((m) => m.messageId === message.messageId)) return prev;
           return [...prev, message];
@@ -210,7 +207,7 @@ export default function ChatWidget() {
     return () => {
       socket.disconnect();
     };
-  }, [backendUrl, conversation?.conversationId, isOpen]);
+  }, [backendUrl, activeConversationId, isOpen]);
 
   // Initiate conversation with server
   const initiateChat = useCallback(
@@ -797,6 +794,7 @@ export default function ChatWidget() {
                       type="button"
                       onClick={() => {
                         setAuthTab("guest");
+                        setAuthError("");
                         initiateChat(guestName.trim() || "Visitor", guestEmail.trim());
                       }}
                       style={{
@@ -847,7 +845,10 @@ export default function ChatWidget() {
                   >
                     <button
                       type="button"
-                      onClick={() => setAuthTab("signin")}
+                      onClick={() => {
+                        setAuthTab("signin");
+                        setAuthError("");
+                      }}
                       style={{
                         padding: "8px 10px",
                         borderRadius: "6px",
@@ -869,7 +870,10 @@ export default function ChatWidget() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setAuthTab("guest")}
+                      onClick={() => {
+                        setAuthTab("guest");
+                        setAuthError("");
+                      }}
                       style={{
                         padding: "8px 10px",
                         borderRadius: "6px",
@@ -1130,10 +1134,12 @@ export default function ChatWidget() {
             {/* Message List */}
             {messages.map((msg, index) => {
               const isMe = msg.senderType === "customer" || msg.senderType === "guest";
-              const timeStr = new Date(msg.createdAt || Date.now()).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit"
-              });
+              const timeStr = msg.createdAt
+                ? new Date(msg.createdAt).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                  })
+                : "";
 
               return (
                 <div

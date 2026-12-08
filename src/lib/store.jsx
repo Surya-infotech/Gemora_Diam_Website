@@ -228,7 +228,6 @@ export function StoreProvider({ children }) {
   const customerIdKey = import.meta.env.VITE_CUSTOMERID_NAME;
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
-  const [currency, setCurrency] = useState("INR");
   const [storeCurrency, setStoreCurrency] = useState(null);
   const [user, setUser] = useState(null);
   const [generalSettings, setGeneralSettings] = useState(null);
@@ -307,10 +306,6 @@ export function StoreProvider({ children }) {
     setTimeout(() => {
       setToastMessage(null);
     }, 3500);
-  }, []);
-
-  const changeCurrency = useCallback((newCode) => {
-    setCurrency(newCode);
   }, []);
 
   const logout = useCallback(() => {
@@ -641,45 +636,6 @@ export function StoreProvider({ children }) {
     [backendUrl, customerTokenKey, notify]
   );
 
-  const createOrder = useCallback(
-    async ({ items, shippingaddress, shippingAddress, subtotal, shipping, total, currencydetails, currency, paymentmethod, paymentMethod }) => {
-      try {
-        const token = localStorage.getItem(customerTokenKey);
-        const targetId = user?.customerid || user?._id || localStorage.getItem(customerIdKey);
-        const res = await fetch(`${backendUrl}/Customer/CreateOrder`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-user": "true",
-            ...(token ? { Authorization: `Bearer ${token}` } : {})
-          },
-          body: JSON.stringify({
-            customerid: targetId,
-            items,
-            shippingaddress: shippingaddress || shippingAddress,
-            subtotal,
-            shipping,
-            total,
-            currencydetails,
-            currency,
-            paymentmethod: paymentmethod || paymentMethod
-          })
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.message || "Failed to place order");
-        }
-
-        return { success: true, order: data.order };
-      } catch (err) {
-        notify("Order Error", err.message || "Could not place order");
-        return { success: false, error: err.message };
-      }
-    },
-    [backendUrl, customerIdKey, customerTokenKey, notify, user]
-  );
-
   const getPayPalClientId = useCallback(async () => {
     try {
       const res = await fetch(`${backendUrl}/Customer/paypal-client-id`);
@@ -791,9 +747,6 @@ export function StoreProvider({ children }) {
             }
             if (data.currency) {
               setStoreCurrency(data.currency);
-              if (data.currency.currency) {
-                setCurrency(data.currency.currency);
-              }
             }
           })
           .catch((err) => console.warn("Failed to fetch settings:", err));
@@ -1091,7 +1044,6 @@ export function StoreProvider({ children }) {
       value={{
         cart,
         wishlist,
-        currency,
         user,
         products,
         productsLoading,
@@ -1102,17 +1054,14 @@ export function StoreProvider({ children }) {
         collectionBanners,
         aboutUs,
         menus,
-        setMenus,
         cartOpen,
         setCartOpen,
-        setCurrency: changeCurrency,
         addToCart,
         updateQty,
         updateItemInstruction,
         removeItem,
         clearCart,
         toggleWishlist,
-        setUser,
         updateProfile,
         updatePassword,
         getAddresses,
@@ -1120,7 +1069,6 @@ export function StoreProvider({ children }) {
         updateAddress,
         deleteAddress,
         setDefaultAddress,
-        createOrder,
         getPayPalClientId,
         createPayPalOrder,
         capturePayPalOrder,

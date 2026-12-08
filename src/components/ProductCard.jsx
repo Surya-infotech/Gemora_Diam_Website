@@ -17,50 +17,6 @@ function getMetalColor(metalName = "") {
   return "#c5a059";
 }
 
-export function MetalPills({ value, onChange, metals = [] }) {
-  if (!metals || metals.length === 0) return null;
-  return (
-    <div style={{ display: "flex", gap: "5px", alignItems: "center" }}>
-      {metals.map((m) => {
-        const name = typeof m === "object" && m !== null ? m.name || m.metalname : String(m);
-        const color = getMetalColor(name);
-        const isSelected = value === name;
-        return (
-          <button
-            key={name}
-            aria-label={name}
-            title={name}
-            type="button"
-            className="swatch-dot"
-            onClick={(e) => {
-              e.stopPropagation();
-              onChange(name);
-            }}
-            style={{
-              width: "10px",
-              height: "10px",
-              minWidth: "10px",
-              minHeight: "10px",
-              maxWidth: "10px",
-              maxHeight: "10px",
-              borderRadius: "50%",
-              backgroundColor: color,
-              border: "none",
-              padding: 0,
-              margin: 0,
-              cursor: "pointer",
-              outline: "none",
-              flexShrink: 0,
-              boxShadow: isSelected ? "0 0 0 1.5px #ffffff, 0 0 0 2.5px var(--primary)" : "none",
-              transition: "transform 0.15s ease"
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
 export function ProductCard({ product }) {
   const navigate = useNavigate();
   const { toggleWishlist, wishlist, format, getItemPrice } = useStore();

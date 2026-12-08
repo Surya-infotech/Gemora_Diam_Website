@@ -376,14 +376,14 @@ function ProductDetailContent({ product }) {
   const [selectedBraceletLength, setSelectedBraceletLength] = useState("");
   const [selectedPendantLength, setSelectedPendantLength] = useState("");
 
-  const isRingCategory = useMemo(() => checkIsRingCategory(product?.category), [product?.category]);
-  const isEarringsCategory = useMemo(() => checkIsEarringsCategory(product?.category), [product?.category]);
-  const isBraceletCategory = useMemo(() => checkIsBraceletCategory(product?.category), [product?.category]);
-  const isPendantCategory = useMemo(() => checkIsPendantCategory(product?.category), [product?.category]);
+  const isRingCategory = useMemo(() => checkIsRingCategory(product.category), [product.category]);
+  const isEarringsCategory = useMemo(() => checkIsEarringsCategory(product.category), [product.category]);
+  const isBraceletCategory = useMemo(() => checkIsBraceletCategory(product.category), [product.category]);
+  const isPendantCategory = useMemo(() => checkIsPendantCategory(product.category), [product.category]);
 
   const availableRingSizes = useMemo(
-    () => (isRingCategory && Array.isArray(product?.ringSizes) ? product.ringSizes : []),
-    [isRingCategory, product?.ringSizes]
+    () => (isRingCategory && Array.isArray(product.ringSizes) ? product.ringSizes : []),
+    [isRingCategory, product.ringSizes]
   );
   const activeRingSize = useMemo(
     () => resolveActiveOption(availableRingSizes, selectedRingSize),
@@ -391,8 +391,8 @@ function ProductDetailContent({ product }) {
   );
 
   const availableClosureTypes = useMemo(
-    () => (isEarringsCategory && Array.isArray(product?.closureTypes) ? product.closureTypes : []),
-    [isEarringsCategory, product?.closureTypes]
+    () => (isEarringsCategory && Array.isArray(product.closureTypes) ? product.closureTypes : []),
+    [isEarringsCategory, product.closureTypes]
   );
   const activeClosureType = useMemo(
     () => resolveActiveOption(availableClosureTypes, selectedClosureType),
@@ -400,8 +400,8 @@ function ProductDetailContent({ product }) {
   );
 
   const availableBraceletLengths = useMemo(
-    () => (isBraceletCategory ? getLengthsByType(product?.lengths, "bracelet") : []),
-    [isBraceletCategory, product?.lengths]
+    () => (isBraceletCategory ? getLengthsByType(product.lengths, "bracelet") : []),
+    [isBraceletCategory, product.lengths]
   );
   const activeBraceletLength = useMemo(
     () => resolveActiveOption(availableBraceletLengths, selectedBraceletLength),
@@ -409,8 +409,8 @@ function ProductDetailContent({ product }) {
   );
 
   const availablePendantLengths = useMemo(
-    () => (isPendantCategory ? getLengthsByType(product?.lengths, "pendant") : []),
-    [isPendantCategory, product?.lengths]
+    () => (isPendantCategory ? getLengthsByType(product.lengths, "pendant") : []),
+    [isPendantCategory, product.lengths]
   );
   const activePendantLength = useMemo(
     () => resolveActiveOption(availablePendantLengths, selectedPendantLength),
