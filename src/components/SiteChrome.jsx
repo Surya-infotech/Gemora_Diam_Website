@@ -724,16 +724,27 @@ export function Header() {
                 Home
               </Link>
 
-              {/* Dynamic Menus from Backend if configured */}
+              {/* Dynamic Menus from Backend if configured (match desktop navbar filter) */}
               {Array.isArray(menus) && menus.length > 0 ? (
-                menus.map((m, mIdx) => {
+                menus
+                  .filter((m) => {
+                    if (!m) return false;
+                    const rawTitle =
+                      typeof m?.title === "object"
+                        ? m.title?.value || m.title?.label || ""
+                        : (m?.title || "");
+                    const title = String(rawTitle).toLowerCase();
+                    return !title.includes("wedding") && !title.includes("contact");
+                  })
+                  .map((m, mIdx) => {
                   const mTitle = typeof m?.title === "object" ? m.title?.value || m.title?.label || "Collection" : (m?.title || "Collection");
                   const rawSlug = typeof m?.slug === "object" ? m.slug?.value || m.slug?.slug || "" : (m?.slug || "");
                   const mSlug = rawSlug || (typeof mTitle === "string" ? mTitle.toLowerCase().trim().replace(/\s+/g, "-") : "collections");
                   const cleanUrl = mSlug.startsWith("/") ? mSlug : `/collection/${mSlug}`;
                   const col1Items = m.column1?.items || [];
                   const col2Items = m.column2?.items || [];
-                  const allItems = [...col1Items, ...col2Items];
+                  const col3Items = m.column3?.items || [];
+                  const allItems = [...col1Items, ...col2Items, ...col3Items];
                   const hasSub = allItems.length > 0;
                   const menuKey = m.menuid || m._id || mIdx;
                   const isExpanded = expandedMobileMenu === menuKey;
