@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Heart, ArrowRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { useStore } from "../../lib/store";
+import { slugify } from "../../lib/slugify";
 
 function getMetalColor(metalName = "") {
   const norm = String(metalName).toLowerCase();
@@ -383,7 +384,8 @@ function getCategoryMeta(cat = "") {
   };
 }
 
-  const categoryLink = `/collections?category=${encodeURIComponent(categoryName)}`;
+  const catSlug = slugify(categoryName);
+  const categoryLink = catSlug ? `/collection/${catSlug}` : "/collections";
   const displayTitle = formatCategoryTitle(categoryName);
   const categoryMeta = getCategoryMeta(categoryName);
 

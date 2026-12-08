@@ -338,6 +338,26 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://gemoradiam.com/product/6b17a67b645db4621ba24060</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://gemora-diam.s3.us-east-1.amazonaws.com/item/1796712058769_snapshot.png%20%2812%29.jpeg</image:loc>
+      <image:title>Men&apos;s Emerald Lab Grown Diamond Solitaire Ring 10k Solid Gold Open Halo Prong Setting Ring For Engagement Jewelry Gift</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gemoradiam.com/product/6b17a42f69c3f6ece394f534</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://gemora-diam.s3.us-east-1.amazonaws.com/item/1796711470100_snapshot.png%20%2814%29.jpeg</image:loc>
+      <image:title>Hexagon Lab Grown Diamond Ring 925 Silver Two Piece Set With Four Prong Set Heart Band For Proposal Gift Jewelry Her</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://gemoradiam.com/product/6b17a1d969c3f6ece394f218</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -353,7 +373,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://gemora-diam.s3.us-east-1.amazonaws.com/item/1796710701840_snapshot.png%20%2812%29.jpeg</image:loc>
+      <image:loc>https://gemora-diam.s3.us-east-1.amazonaws.com/item/1796711758068_snapshot.png%20%288%29.jpeg</image:loc>
       <image:title>10K Solid Gold Princess Lab Grown Diamond Square Men&apos;s Ring V Prong Setting And Geometric Wedding Ring Gift For Groom</image:title>
     </image:image>
   </url>

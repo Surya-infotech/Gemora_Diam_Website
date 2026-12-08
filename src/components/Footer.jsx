@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useStore } from "../lib/store";
 import { formatPhoneNumber } from "../lib/formatters";
-import { slugifyPolicy } from "../lib/slugify";
+import { slugify, slugifyPolicy } from "../lib/slugify";
 
 import visaSvg from "../assets/vemus/payment_visa.svg";
 import masterSvg from "../assets/vemus/payment_master.svg";
@@ -151,10 +151,13 @@ export function Footer() {
   const navCategories = categories && categories.length > 0
     ? [
       { label: "ALL BESPOKE COLLECTIONS", to: "/collections" },
-      ...categories.slice(0, 6).map((c) => ({
-        label: (c.categoryname || "").toUpperCase(),
-        to: `/collections?category=${encodeURIComponent(c.categoryname)}`
-      }))
+      ...categories.slice(0, 6).map((c) => {
+        const catSlug = slugify(c.categoryname);
+        return {
+          label: (c.categoryname || "").toUpperCase(),
+          to: catSlug ? `/collection/${catSlug}` : "/collections"
+        };
+      })
     ]
     : [];
 

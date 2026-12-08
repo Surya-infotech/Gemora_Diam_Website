@@ -241,7 +241,8 @@ export function StoreProvider({ children }) {
   const [aboutUs, setAboutUs] = useState(null);
   const [menus, setMenus] = useState([]);
   const [settingsLoading, setSettingsLoading] = useState(false);
-  const [productsLoading, setProductsLoading] = useState(false);
+  const [productsLoading, setProductsLoading] = useState(true);
+  const [productsLoaded, setProductsLoaded] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
 
@@ -758,6 +759,7 @@ export function StoreProvider({ children }) {
             if (!isMounted || !Array.isArray(data)) return;
             const mapped = data.map(mapBackendItem);
             setProducts(mapped);
+            setProductsLoaded(true);
           })
           .catch((err) => console.warn("Failed to fetch products:", err))
           .finally(() => {
@@ -1047,6 +1049,7 @@ export function StoreProvider({ children }) {
         user,
         products,
         productsLoading,
+        productsLoaded,
         categories,
         policies,
         faqs,

@@ -1790,7 +1790,7 @@ function ProductNotFoundState({ id, onBack }) {
 export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { products, productsLoading } = useStore();
+  const { products, productsLoading, productsLoaded } = useStore();
 
   const product = useMemo(() => {
     if (!products || products.length === 0) return null;
@@ -1834,6 +1834,35 @@ export default function ProductDetailPage() {
   }
 
   if (!product) {
+    if (!productsLoaded) {
+      return (
+        <div style={{ minHeight: "65vh", display: "grid", placeItems: "center", padding: "60px 20px", textAlign: "center", backgroundColor: "#ffffff" }}>
+          <div style={{ maxWidth: "460px" }}>
+            <p className="eyebrow" style={{ color: "var(--primary)" }}>
+              Fine Jewelry
+            </p>
+            <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", margin: "14px 0" }}>
+              Unable to Load Product Details
+            </h1>
+            <p style={{ color: "var(--muted-foreground)", fontSize: "0.95rem", marginBottom: "28px" }}>
+              Please refresh the page or explore our collections while our catalog reconnects.
+            </p>
+            <Link
+              to="/collections"
+              className="eyebrow"
+              style={{
+                padding: "12px 26px",
+                backgroundColor: "var(--primary)",
+                color: "#ffffff",
+                borderRadius: "2px"
+              }}
+            >
+              Explore Collection
+            </Link>
+          </div>
+        </div>
+      );
+    }
     return <ProductNotFoundState id={id} onBack={() => navigate(-1)} />;
   }
 

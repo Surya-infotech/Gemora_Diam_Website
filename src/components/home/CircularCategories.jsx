@@ -2,19 +2,21 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useStore } from "../../lib/store";
+import { slugify } from "../../lib/slugify";
 import SectionHeading from "../SectionHeading";
 
 function cleanCategoryData(c, i) {
   const title = c.categoryname || c.title || "Jewelry";
   const desc = c.description || c.desc || "";
   const img = c.image || c.categoryimage || c.img || "";
+  const catSlug = slugify(title);
 
   return {
     id: c._id || c.categoryid || c.id || i,
     title,
     desc,
     img,
-    link: `/collections?category=${encodeURIComponent(title)}`
+    link: catSlug ? `/collection/${catSlug}` : "/collections"
   };
 }
 
