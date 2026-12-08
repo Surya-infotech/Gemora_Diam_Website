@@ -742,9 +742,7 @@ export function Header() {
                   const mSlug = rawSlug || (typeof mTitle === "string" ? mTitle.toLowerCase().trim().replace(/\s+/g, "-") : "collections");
                   const cleanUrl = mSlug.startsWith("/") ? mSlug : `/collection/${mSlug}`;
                   const col1Items = m.column1?.items || [];
-                  const col2Items = m.column2?.items || [];
-                  const col3Items = m.column3?.items || [];
-                  const allItems = [...col1Items, ...col2Items, ...col3Items];
+                  const allItems = col1Items;
                   const hasSub = allItems.length > 0;
                   const menuKey = m.menuid || m._id || mIdx;
                   const isExpanded = expandedMobileMenu === menuKey;
